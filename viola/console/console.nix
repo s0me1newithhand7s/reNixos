@@ -1,5 +1,0 @@
-_: {
-  console = {
-    useXkbConfig = true;
-  };
-}

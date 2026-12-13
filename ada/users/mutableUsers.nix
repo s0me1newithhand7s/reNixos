@@ -1,5 +1,0 @@
-_: {
-  users = {
-    mutableUsers = false;
-  };
-}

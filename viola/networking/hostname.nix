@@ -1,5 +1,0 @@
-_: {
-  networking = {
-    hostName = "viola";
-  };
-}
