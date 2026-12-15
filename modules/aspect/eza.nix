@@ -3,7 +3,7 @@
     aspects = {
       "eza" = {
         hjem = {pkgs, ...}: {
-          programs = with pkgs; [
+          packages = with pkgs; [
             eza
           ];
 

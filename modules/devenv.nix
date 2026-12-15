@@ -141,6 +141,7 @@
         };
       };
 
+      # only works with `../.envrc`
       "devenv-root" = {
         flake = false;
         url = "file+file:///dev/null";

@@ -26,7 +26,6 @@
           rtkit
           run0
           scx
-          sops
           stylix
           tmp
           xserver

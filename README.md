@@ -28,22 +28,15 @@
 | hostname | host type | status |
 | - | - | - |
 | ada | main pc | operational |
-| isla | notebook | dead h/w |
 | viola | homelab | operational |
-| kyra | meta-config | - |
-| hazel | VPS, kyra-type | moving to new host |
-| lynn | VPS, kyra-type | frozen |
-| mel | VPS, kyra-type | frozen | 
+| hazel | VPS | operational |
 | yara | VPS, kyra-type | operational |
-| ivy | VPS, kyra-type | moving to new host |
-| fawn | VM / copy of `ada` but [finix](https://github.com/finix-community/finix) | running |
-| wanda | VM / WSL2 | no host for WSL2 |
-| florence | ISO | - |
-
+| wanda | VM / WSL2 | operational (no need) |
 
 ### not incuded:
 * olivia - my router
 * evie - my phone
+* finix hosts - reFinix incomming
 
 <hr/>
 

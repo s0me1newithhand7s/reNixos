@@ -3,7 +3,7 @@
     aspects = {
       "nftables" = {
         nixos = {
-          networkings = {
+          networking = {
             firewall = {
               enable = false;
             };

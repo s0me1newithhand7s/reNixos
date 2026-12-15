@@ -20,8 +20,19 @@
                 "hid_generic"
                 "tpm_crb"
                 "tpm_tis"
-                "usbhid"
               ];
+
+              luks = {
+                cryptoModules = [
+                  "aes"
+                  "xts"
+                  "sha256"
+                  "sha512"
+                  "af_alg"
+                  "algif_skcipher"
+                  "cryptd"
+                ];
+              };
 
               supportedFilesystems = {
                 vfat = true;

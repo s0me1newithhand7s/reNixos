@@ -14,6 +14,12 @@
         inputs'
         self'
       ];
+
+      nixos = {lib, ...}: {
+        system = {
+          stateVersion = lib.mkDefault "26.11";
+        };
+      };
     };
   };
 }

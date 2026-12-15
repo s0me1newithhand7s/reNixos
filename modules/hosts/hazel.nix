@@ -8,20 +8,6 @@
           hjem
           ntpd-rs
         ];
-
-        aspects = {
-          "hazel" = {
-            nixos = {
-              services = {
-                scx-loader = {
-                  config = {
-                    default_sched = "scx_eedvf";
-                  };
-                };
-              };
-            };
-          };
-        };
       };
     };
   };

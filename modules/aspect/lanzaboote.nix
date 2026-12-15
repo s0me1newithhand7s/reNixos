@@ -47,7 +47,7 @@
         type = "github";
         owner = "nix-community";
         repo = "lanzaboote";
-        ref = "1.2.0";
+        ref = "v1.2.0";
       };
     };
   };

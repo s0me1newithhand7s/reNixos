@@ -4,7 +4,7 @@
       "binsh" = {
         nixos = {pkgs, ...}: {
           environment = {
-            binsh = lib.mkForce "${lib.getExe pkgs.dash}";
+            binsh = pkgs.dash;
           };
         };
       };

@@ -1,6 +1,7 @@
 {
   inputs,
   den,
+  ...
 }: {
   den = {
     aspects = {
@@ -8,11 +9,6 @@
         nixos = {
           hjem = {
             clobberByDefault = true;
-            specialArgs = {
-              inherit
-                self
-                ;
-            };
           };
         };
 

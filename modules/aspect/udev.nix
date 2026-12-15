@@ -2,7 +2,7 @@
   den = {
     aspects = {
       "udev" = {
-        nixos = {
+        nixos = {pkgs, ...}: {
           services = {
             udev = {
               packages = [

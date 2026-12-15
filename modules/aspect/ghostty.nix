@@ -24,6 +24,7 @@
                       mkKeyValue = lib.generators.mkKeyValueDefault {} " = ";
                       listsAsDuplicateKeys = true;
                     } {
+                      theme = "noctalia";
                       bell-features = "system";
                       command = "nu";
                       background-blur = true;

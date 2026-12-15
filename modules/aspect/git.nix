@@ -4,7 +4,6 @@
       "git" = {
         hjem = {
           pkgs,
-          osConfig,
           ...
         }: {
           packages = with pkgs; [

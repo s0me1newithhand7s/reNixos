@@ -5,14 +5,14 @@
         excludes = with den.batteries; [
           define-user
         ];
+      };
 
-        aspects = {
-          "root" = {
-            nixos = {pkgs, ...}: {
-              users = {
-                hashedPassword = "!";
-                shell = "${pkgs.shadow}/bin/nologin";
-              };
+      aspects = {
+        "root" = {
+          nixos = {pkgs, ...}: {
+            users = {
+              hashedPassword = "!";
+              shell = "${pkgs.shadow}/bin/nologin";
             };
           };
         };

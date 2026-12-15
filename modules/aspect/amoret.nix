@@ -6,9 +6,9 @@
   den = {
     aspects = {
       "amoret" = {
-        hjem = {
+        hjem = {pkgs, ...}: {
           packages = [
-            amoret
+            inputs.amoret.packages.${pkgs.stdenv.hostPlatform.system}.amoret
           ];
         };
       };

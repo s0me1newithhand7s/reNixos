@@ -13,6 +13,8 @@
                 "zellij/config.kdl" = {
                   text = ''
                     pane_frame_style "full"
+                    theme "noctalia"
+
 
                     ui {
                         pane_frames {

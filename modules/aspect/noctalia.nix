@@ -7,6 +7,7 @@
     aspects = {
       "noctalia" = {
         hjem = {
+          osConfig,
           pkgs,
           lib,
           ...
@@ -19,7 +20,7 @@
             config = {
               files = {
                 "noctalia/config.toml" = {
-                  generator = (pkgs.formats.toml {}).generate "noctalia-config.toml";
+                  generator = (pkgs.formats.toml {}).generate "config.toml";
                   value = {
                     shell = {
                       app_icon_colorize = true;
@@ -172,9 +173,36 @@
                     };
 
                     theme = {
+                      mode = "dark";
+                      source = "custom";
+                      custom_palette = "stylix";
+                      sync_color_scheme = true;
                       templates = {
-                        enable_builtin_templates = false;
-                        enable_community_templates = false;
+                        enable_builtin_templates = true;
+                        enable_community_templates = true;
+                        builtin_ids = [
+                          "gtk3"
+                          "gtk4"
+                          "ghostty"
+                          "qt"
+                          "umbriel"
+                        ];
+
+                        community_ids = [
+                          "bat"
+                          "discord"
+                          "fcitx5"
+                          "eza"
+                          "fastfetch"
+                          "iamb"
+                          "obs"
+                          "pi-agent"
+                          "starship"
+                          "telegram"
+                          "ungoogled-chromium"
+                          "yazi"
+                          "zellij"
+                        ];
                       };
                     };
 
@@ -207,6 +235,60 @@
 
                       tray = {
                         drawer = true;
+                      };
+                    };
+                  };
+                };
+
+                "noctalia/palettes/stylix.json" = {
+                  generator = (pkgs.formats.json {}).generate "stylix.toml";
+                  value = let
+                    c = osConfig.lib.stylix.colors.withHashtag;
+                  in {
+                    dark = {
+                      mPrimary = c.base0D;
+                      mOnPrimary = c.base00;
+                      mSecondary = c.base0E;
+                      mOnSecondary = c.base00;
+                      mTertiary = c.base0C;
+                      mOnTertiary = c.base00;
+                      mError = c.base0F;
+                      mOnError = c.base00;
+                      mSurface = c.base00;
+                      mOnSurface = c.base05;
+                      mSurfaceVariant = c.base01;
+                      mOnSurfaceVariant = c.base04;
+                      mOutline = c.base03;
+                      mHover = c.base02;
+                      mOnHover = c.base05;
+                      terminal = {
+                        background = c.base00;
+                        foreground = c.base05;
+                        cursor = c.base05;
+                        cursorText = c.base00;
+                        selectionBg = c.base02;
+                        selectionFg = c.base05;
+                        normal = {
+                          black = c.base01;
+                          red = c.base0F;
+                          green = c.base0B;
+                          yellow = c.base0A;
+                          blue = c.base0D;
+                          magenta = c.base0E;
+                          cyan = c.base0C;
+                          white = c.base05;
+                        };
+
+                        bright = {
+                          black = c.base03;
+                          red = c.base0F;
+                          green = c.base0B;
+                          yellow = c.base0A;
+                          blue = c.base0D;
+                          magenta = c.base0E;
+                          cyan = c.base0C;
+                          white = c.base07;
+                        };
                       };
                     };
                   };
@@ -337,6 +419,7 @@
                 wantedBy = [
                   "timers.target"
                 ];
+
                 timerConfig = {
                   OnCalendar = "*-*-* 08:00:00";
                   Persistent = true;
@@ -347,6 +430,7 @@
                 wantedBy = [
                   "timers.target"
                 ];
+
                 timerConfig = {
                   OnCalendar = "*-*-* 22:00:00";
                   Persistent = true;

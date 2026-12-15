@@ -7,9 +7,9 @@
     aspects = {
       "umbriel" = {
         nixos = {
-            pkgs,
-            lib,
-            ...
+          pkgs,
+          lib,
+          ...
         }: {
           imports = [
             inputs."umbriel".nixosModules.default
