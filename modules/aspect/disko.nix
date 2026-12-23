@@ -86,7 +86,7 @@
                                   "tpm2-pin=true"
                                   "tpm-pcrs=0+2+7"
                                 ]
-                                ++ lib.optional (
+                                ++ lib.optionals (
                                   (
                                     host.desktop or false
                                   )
@@ -156,12 +156,6 @@
 
                                 "/home/.snapshots" = {
                                   mountpoint = "/home/.snapshots";
-                                  inherit
-                                    mountOptions
-                                    ;
-                                };
-
-                                "/home/${host.user or "hand7s"}/.local/share/Steam" = {
                                   inherit
                                     mountOptions
                                     ;

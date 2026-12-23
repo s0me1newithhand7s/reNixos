@@ -19,6 +19,7 @@
       "viola" = {
         nixos = {
           config,
+          lib,
           pkgs,
           ...
         }: {
@@ -46,8 +47,21 @@
             kernelPackages = pkgs.linuxPackages_latest;
 
             extraModulePackages = with config.boot.kernelPackages; [
-              rtl8821ce
               yt6801
+            ];
+
+            kernelPatches = [
+              {
+                name = "rtw88-8821ce";
+                patch = null;
+                structuredExtraConfig = with lib.kernel; {
+                  RTW88_8821CE = module;
+                };
+              }
+            ];
+
+            kernelModules = [
+              "rtw88_8821ce"
             ];
 
             kernelParams = [

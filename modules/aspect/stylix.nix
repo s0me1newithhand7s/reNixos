@@ -36,8 +36,8 @@
               };
 
               sansSerif = {
-                package = pkgs.nerd-fonts.roboto;
-                name = "Roboto Nerd Font";
+                package = pkgs.nerd-fonts.roboto-mono;
+                name = "RobotoMono Nerd Font";
               };
 
               serif = {

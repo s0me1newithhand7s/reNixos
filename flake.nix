@@ -1,12 +1,11 @@
 # DO-NOT-EDIT. This file was auto-generated using github:denful/flake-file.
 # Use `nix run .#write-flake` to regenerate it.
 {
-  outputs = inputs: inputs.flake-parts.lib.mkFlake {inherit inputs;} (inputs.import-tree ./modules);
+  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 
   nixConfig = {
-    allowed-users = ["@wheel"];
+    allowed-users = [ "@wheel" ];
     auto-optimise-store = true;
-    builders = "";
     experimental-features = [
       "nix-command"
       "flakes"
@@ -26,7 +25,6 @@
     require-sigs = true;
     sandbox = true;
     sandbox-fallback = false;
-    trusted-users = ["root"];
   };
 
   inputs = {
@@ -43,6 +41,7 @@
       inputs = {
         flake-parts.follows = "flake-parts";
         nixpkgs.follows = "nixpkgs";
+        treefmt-nix.follows = "treefmt-nix";
       };
     };
     amoret = {
@@ -55,6 +54,7 @@
         devenv-root.follows = "devenv-root";
         flake-parts.follows = "flake-parts";
         nixpkgs.follows = "nixpkgs";
+        treefmt-nix.follows = "treefmt-nix";
       };
     };
     chaotic = {
@@ -77,6 +77,7 @@
         flake-parts.follows = "flake-parts";
         ghostty.follows = "ghostty";
         nixpkgs.follows = "nixpkgs";
+        nixd.inputs.treefmt-nix.follows = "treefmt-nix";
       };
     };
     devenv-root = {
@@ -202,6 +203,12 @@
       type = "github";
       owner = "allisonhere";
       repo = "tidemail";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    treefmt-nix = {
+      type = "github";
+      owner = "numtide";
+      repo = "treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     umbriel = {

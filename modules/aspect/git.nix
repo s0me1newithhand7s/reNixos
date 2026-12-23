@@ -14,10 +14,6 @@
             xdg_config = {
               "git/config" = {
                 source = (pkgs.formats.gitIni {}).generate "git-config" {
-                  gpg = {
-                    format = "ssh";
-                  };
-
                   commit = {
                     gpgSign = true;
                   };

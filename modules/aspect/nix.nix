@@ -6,7 +6,6 @@
   flake-file = {
     nixConfig = {
       max-jobs = "auto";
-      builders = "";
       require-sigs = true;
       sandbox = true;
       sandbox-fallback = false;
@@ -14,10 +13,6 @@
 
       allowed-users = [
         "@wheel"
-      ];
-
-      trusted-users = [
-        "root"
       ];
 
       experimental-features = [
@@ -39,7 +34,11 @@
   den = {
     aspects = {
       "nix" = {
-        nixos = {pkgs, ...}: {
+        nixos = {
+          lib,
+          pkgs,
+          ...
+        }: {
           nixpkgs = {
             config = {
               allowUnfree = true;

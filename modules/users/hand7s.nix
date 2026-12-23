@@ -19,7 +19,6 @@
     aspects = {
       "hand7s" = {host, ...}: {
         users = {
-          password = "pass"; # no real pass given :)
           extraGroups = [
             "i2c"
           ];

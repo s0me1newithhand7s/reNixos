@@ -6,11 +6,7 @@
   den = {
     aspects = {
       "preservation" = {
-        nixos = {
-          host,
-          lib,
-          ...
-        }: {
+        nixos = {...}: {
           imports = [
             inputs."preservation".nixosModules."preservation"
           ];
@@ -35,22 +31,6 @@
                   "/var/lib/systemd/timers"
                 ];
               };
-            };
-          };
-
-          systemd = {
-            tmpfiles = {
-              rules =
-                lib.optionals (
-                  (
-                    host.desktop or false
-                  )
-                  == true
-                ) [
-                  "d /home/${host.user}/.local 0755 ${host.user} users -"
-                  "d /home/${host.user}/.local/share 0755 ${host.user} users -"
-                  "d /home/${host.user}/.local/share/Steam 0755 ${host.user} users -"
-                ];
             };
           };
         };
