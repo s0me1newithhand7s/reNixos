@@ -15,8 +15,25 @@
             inputs."disko".nixosModules."disko"
           ];
 
+          fileSystems = {
+            "/persist" = {
+              neededForBoot = true;
+            };
+          };
+
           disko = {
             devices = {
+              nodev = {
+                "/" = {
+                  fsType = "tmpfs";
+                  mountOptions = [
+                    "defaults"
+                    "size=4G"
+                    "mode=755"
+                  ];
+                };
+              };
+
               disk = {
                 "main" = {
                   device = host.disk;
@@ -58,18 +75,28 @@
                           settings = {
                             allowDiscards = true;
                             crypttabExtraOpts =
-                              [
-                                "tpm2-device=auto"
-                                "tpm2-pin=true"
-                                "tpm-pcrs=0+2+7"
-                              ]
-                              ++ lib.optional (
-                                host.desktop == true
-                              ) [
-                                "fido2-device=auto"
-                                "fido-pin=true"
-                                "token-timeout=10s"
-                              ];
+                              lib.optionals (
+                                (
+                                  host.vm or false
+                                )
+                                == false
+                              ) (
+                                [
+                                  "tpm2-device=auto"
+                                  "tpm2-pin=true"
+                                  "tpm-pcrs=0+2+7"
+                                ]
+                                ++ lib.optional (
+                                  (
+                                    host.desktop or false
+                                  )
+                                  == true
+                                ) [
+                                  "fido2-device=auto"
+                                  "fido-pin=true"
+                                  "token-timeout=10s"
+                                ]
+                              );
                           };
 
                           content = {
@@ -81,31 +108,65 @@
                             subvolumes = let
                               mountOptions = [
                                 "compress=zstd:3"
-                                "noatime"
                                 "discard=async"
+                                "noatime"
                               ];
-                            in {
-                              "/root" = {
-                                mountpoint = "/";
-                                inherit
-                                  mountOptions
-                                  ;
-                              };
+                            in
+                              {
+                                "/nix" = {
+                                  mountpoint = "/nix";
+                                  inherit
+                                    mountOptions
+                                    ;
+                                };
 
-                              "/home" = {
-                                mountpoint = "/home";
-                                inherit
-                                  mountOptions
-                                  ;
-                              };
+                                "/persist" = {
+                                  mountpoint = "/persist";
+                                  inherit
+                                    mountOptions
+                                    ;
+                                };
 
-                              "/nix" = {
-                                mountpoint = "/nix";
-                                inherit
-                                  mountOptions
-                                  ;
+                                "/persist/.snapshots" = {
+                                  mountpoint = "/persist/.snapshots";
+                                  inherit
+                                    mountOptions
+                                    ;
+                                };
+
+                                "/log" = {
+                                  mountpoint = "/var/log";
+                                  inherit
+                                    mountOptions
+                                    ;
+                                };
+                              }
+                              // lib.optionalAttrs (
+                                (
+                                  host.desktop or false
+                                )
+                                == true
+                              ) {
+                                "/home" = {
+                                  mountpoint = "/home";
+                                  inherit
+                                    mountOptions
+                                    ;
+                                };
+
+                                "/home/.snapshots" = {
+                                  mountpoint = "/home/.snapshots";
+                                  inherit
+                                    mountOptions
+                                    ;
+                                };
+
+                                "/home/${host.user or "hand7s"}/.local/share/Steam" = {
+                                  inherit
+                                    mountOptions
+                                    ;
+                                };
                               };
-                            };
                           };
                         };
                       };
@@ -126,7 +187,7 @@
         type = "github";
         owner = "nix-community";
         repo = "disko";
-        ref = "latets";
+        ref = "latest";
       };
     };
   };

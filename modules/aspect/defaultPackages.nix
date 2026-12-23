@@ -9,8 +9,9 @@
               curlFull
               gzip
               iproute2
-              kmod
+              libressl
               openssh
+              uutils-tar
               xz
             ];
           };

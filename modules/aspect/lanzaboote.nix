@@ -6,13 +6,19 @@
   den = {
     aspects = {
       "lanzaboote" = {
-        nixos = {
+        nixos = {lib, ...}: {
           imports = [
             inputs."lanzaboote".nixosModules."lanzaboote"
           ];
 
           boot = {
-            lanzeboote = {
+            loader = {
+              systemd-boot = {
+                enable = lib.mkForce false;
+              };
+            };
+
+            lanzaboote = {
               enable = true;
               configurationLimit = 2;
               pkiBundle = "/var/lib/sbctl";
@@ -32,6 +38,16 @@
                   0
                   2
                   7
+                ];
+              };
+            };
+          };
+
+          preservation = {
+            preserveAt = {
+              "/persist" = {
+                directories = [
+                  "/var/lib/sbctl"
                 ];
               };
             };

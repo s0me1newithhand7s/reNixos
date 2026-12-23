@@ -2,43 +2,40 @@
   den = {
     aspects = {
       "tealdeer" = {
-        hjem = {pkgs, ...}: {
+        maid = {pkgs, ...}: {
           packages = with pkgs; [
             tealdeer
           ];
 
-          xdg = {
-            config = {
-              files = {
-                "tealdeer/config.toml" = {
-                  generator = (pkgs.formats.toml {}).generate "tealdeer-config.toml";
-                  value = {
-                    updates = {
-                      auto_update = true;
-                      auto_update_interval_hours = 24;
-                      download_languages = [
-                        "en"
-                      ];
-                    };
+          file = {
+            xdg_config = {
+              "tealdeer/config.toml" = {
+                source = (pkgs.formats.toml {}).generate "tealdeer-config.toml" {
+                  updates = {
+                    auto_update = true;
+                    auto_update_interval_hours = 24;
+                    download_languages = [
+                      "en"
+                    ];
+                  };
 
-                    search = {
-                      languages = [
-                        "en"
-                      ];
+                  search = {
+                    languages = [
+                      "en"
+                    ];
 
-                      platforms = [
-                        "current"
-                        "common"
-                        "linux"
-                        "all"
-                      ];
-                    };
+                    platforms = [
+                      "current"
+                      "common"
+                      "linux"
+                      "all"
+                    ];
+                  };
 
-                    display = {
-                      compact = false;
-                      show_title = true;
-                      use_pager = true;
-                    };
+                  display = {
+                    compact = false;
+                    show_title = true;
+                    use_pager = true;
                   };
                 };
               };

@@ -8,26 +8,12 @@
         disk = "/dev/disk/by-id/nvme-KINGSTON_SKC3000S_1024G_AA000000000000000013";
 
         includes = with den.aspects; [
-          dnsproxy
-          disko
-          gamemode
-          gamescope
-          greetd
-          hjem
-          irqbalance
-          kmscon
           oo7
-          mesa-git
-          ntpd-rs
-          plymouth
-          snapper
-          steam
           usbguard
-          udev
           tpm2
-          uwsm
           umbriel
           lanzaboote
+          bluetooth
         ];
       };
     };
@@ -192,16 +178,6 @@
               config = {
                 default_sched = "scx_cosmos";
                 default_mode = "LowLatency";
-              };
-            };
-          };
-
-          programs = {
-            throne = {
-              enable = true;
-              tunMode = {
-                enable = true;
-                setuid = true;
               };
             };
           };

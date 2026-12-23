@@ -6,7 +6,7 @@
   den = {
     aspects = {
       "tidemail" = {
-        hjem = {pkgs, ...}: {
+        maid = {pkgs, ...}: {
           packages = [
             inputs.tidemail.packages.${pkgs.stdenv.hostPlatform.system}.default
           ];

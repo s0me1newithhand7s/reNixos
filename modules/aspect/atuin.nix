@@ -2,7 +2,7 @@
   den = {
     aspects = {
       "atuin" = {
-        hjem = {
+        maid = {
           pkgs,
           lib,
           ...
@@ -11,27 +11,24 @@
             atuin
           ];
 
-          xdg = {
-            config = {
-              files = {
-                "atuin/config.toml" = {
-                  generator = (pkgs.formats.toml {}).generate "baz";
-                  value = {
-                    keymap_mode = "vim-normal";
-                    cursor_style = "blink-block";
-                    bind_up_arrow = false;
-                    daemon = {
-                      enabled = true;
-                      systemd_socket = true;
-                    };
+          file = {
+            xdg_config = {
+              "atuin/config.toml" = {
+                source = (pkgs.formats.toml {}).generate "atuin-config" {
+                  keymap_mode = "vim-normal";
+                  cursor_style = "blink-block";
+                  bind_up_arrow = false;
+                  daemon = {
+                    enabled = true;
+                    systemd_socket = true;
                   };
                 };
+              };
 
-                "nushell/autoload/atuin.nu" = {
-                  source = pkgs.runCommand "atuin-nu-init" {} ''
-                    ${lib.getExe pkgs.atuin} init nu > $out
-                  '';
-                };
+              "nushell/autoload/atuin.nu" = {
+                source = pkgs.runCommand "atuin-nu-init" {} ''
+                  ${lib.getExe pkgs.atuin} init nu > $out
+                '';
               };
             };
           };
@@ -44,8 +41,15 @@
                   "default.target"
                 ];
 
+                path = [
+                  pkgs.atuin
+                ];
+
+                script = ''
+                  exec ${lib.getExe pkgs.atuin} daemon start
+                '';
+
                 serviceConfig = {
-                  ExecStart = "${lib.getExe pkgs.atuin} daemon start";
                   Restart = "on-failure";
                   RestartSteps = 3;
                   RestartMaxDelaySec = 6;

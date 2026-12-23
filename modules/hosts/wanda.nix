@@ -6,24 +6,20 @@
         wsl = {
           enable = true;
         };
-
-        includes = with den.aspects; [
-          hjem
-        ];
       };
     };
 
     aspects = {
       "wanda" = {
         excludes = with den.aspects; [
-          console
+          disko
+          dnsproxy
           firewalld
           initrd
           logind
           nftables
-          rtkit
+          ntpd-rs
           scx
-          xserver
           zram
         ];
 

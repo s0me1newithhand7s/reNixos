@@ -141,10 +141,21 @@
         };
       };
 
-      # only works with `../.envrc`
       "devenv-root" = {
         flake = false;
         url = "file+file:///dev/null";
+      };
+
+      "nix2container" = {
+        type = "github";
+        owner = "nlewo";
+        repo = "nix2container";
+      };
+
+      "mk-shell-bin" = {
+        type = "github";
+        owner = "rrbutani";
+        repo = "nix-mk-shell-bin";
       };
     };
   };

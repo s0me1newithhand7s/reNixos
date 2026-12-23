@@ -2,7 +2,7 @@
   den = {
     aspects = {
       "homePackages" = {
-        hjem = {
+        maid = {
           pkgs,
           host,
           lib,
@@ -22,12 +22,12 @@
               television
               xh
             ]
-            ++ lib.optional (
-              host.desktop == true
+            ++ lib.optionals (
+              host.desktop or false
             ) [
               (
                 anki.withAddons [
-                  ankiAddons.ankiconnect
+                  ankiAddons.anki-connect
                 ]
               )
 

@@ -2,7 +2,7 @@
   den = {
     aspects = {
       "zoxide" = {
-        hjem = {
+        maid = {
           pkgs,
           lib,
           ...
@@ -11,14 +11,12 @@
             zoxide
           ];
 
-          xdg = {
-            config = {
-              files = {
-                "nushell/autoload/zoxide.nu" = {
-                  source = pkgs.runCommand "zoxide-nu-init" {} ''
-                    ${lib.getExe pkgs.zoxide} init nushell > $out
-                  '';
-                };
+          file = {
+            xdg_config = {
+              "nushell/autoload/zoxide.nu" = {
+                source = pkgs.runCommand "zoxide-nu-init" {} ''
+                  ${lib.getExe pkgs.zoxide} init nushell > $out
+                '';
               };
             };
           };

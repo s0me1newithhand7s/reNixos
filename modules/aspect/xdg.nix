@@ -15,7 +15,7 @@
           };
         };
 
-        hjem = {
+        maid = {
           pkgs,
           lib,
           ...
@@ -25,33 +25,30 @@
             xdg-utils
           ];
 
-          xdg = {
-            config = {
-              files = {
-                "xdg-terminals.list" = {
-                  text = ''
-                    com.mitchellh.ghostty.desktop
-                  '';
-                };
+          file = {
+            xdg_config = {
+              "xdg-terminals.list" = {
+                text = ''
+                  com.mitchellh.ghostty.desktop
+                '';
+              };
 
-                "xdg-desktop-portal-termfilechooser/config" = {
-                  text = ''
-                    [filechooser]
-                    cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
-                    default_dir=$HOME
-                    env=TERMCMD='${lib.getExe pkgs.ghostty} --title=yazi-picker -e'
-                    open_mode=suggested
-                    save_mode=last
-                  '';
-                };
+              "xdg-desktop-portal-termfilechooser/config" = {
+                text = ''
+                  [filechooser]
+                  cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
+                  default_dir=$HOME
+                  env=TERMCMD='${lib.getExe pkgs.ghostty} --title=yazi-picker -e'
+                  open_mode=suggested
+                  save_mode=last
+                '';
+              };
 
-                "xdg-desktop-portal/portals.conf" = {
-                  generator = (pkgs.formats.ini {}).generate "portals.conf";
-                  value = {
-                    preferred = {
-                      default = "gtk";
-                      "org.freedesktop.impl.portal.FileChooser" = "termfilechooser";
-                    };
+              "xdg-desktop-portal/portals.conf" = {
+                source = (pkgs.formats.ini {}).generate "portals.conf" {
+                  preferred = {
+                    default = "gtk";
+                    "org.freedesktop.impl.portal.FileChooser" = "termfilechooser";
                   };
                 };
               };

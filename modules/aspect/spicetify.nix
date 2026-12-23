@@ -14,8 +14,6 @@
           programs = {
             spicetify = {
               enable = true;
-              theme = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system}.themes.text;
-              colorScheme = "TokyoNightStorm";
 
               enabledExtensions = with inputs."spicetify-nix".legacyPackages.${pkgs.stdenv.hostPlatform.system}.extensions; [
                 adblockify

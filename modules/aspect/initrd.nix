@@ -3,6 +3,10 @@
     aspects = {
       "initrd" = {
         nixos = {
+          host,
+          lib,
+          ...
+        }: {
           boot = {
             initrd = {
               compressor = "zstd";
@@ -13,14 +17,21 @@
               ];
 
               includeDefaultModules = false;
-              verbose = false;
 
-              kernelModules = [
-                "dm_mod"
-                "hid_generic"
-                "tpm_crb"
-                "tpm_tis"
-              ];
+              kernelModules =
+                [
+                  "dm_mod"
+                  "dm_crypt"
+                  "aesni_intel"
+                  "tpm_crb"
+                  "tpm_tis"
+                ]
+                ++ lib.optional (
+                  (
+                    host.desktop or false
+                  )
+                  == true
+                ) "hid_generic";
 
               luks = {
                 cryptoModules = [

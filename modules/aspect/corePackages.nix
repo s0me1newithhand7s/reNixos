@@ -11,25 +11,23 @@
             corePackages = with pkgs;
               lib.mkForce [
                 attr
-                bashInteractive
                 gawk
                 getconf
                 getent
+                kmod
                 libcap
-                libressl
                 mkpasswd
                 ncurses
                 patch
                 shadow
-                su
                 util-linux
                 uutils-acl
                 uutils-coreutils-noprefix
+                uutils-diffutils
                 uutils-findutils
                 uutils-hostname
                 uutils-procps
                 uutils-sed
-                uutils-tar
               ];
           };
         };

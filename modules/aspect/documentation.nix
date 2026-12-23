@@ -2,30 +2,22 @@
   den = {
     aspects = {
       "documentation" = {
-        nixos = {
-          documentation = {
-            enable = false;
-
-            dev = {
+        nixos = {lib, ...}: {
+          documentation =
+            {
               enable = false;
-            };
-
-            doc = {
-              enable = false;
-            };
-
-            info = {
-              enable = false;
-            };
-
-            man = {
-              enable = false;
-            };
-
-            nixos = {
-              enable = false;
-            };
-          };
+            }
+            // lib.genAttrs [
+              "dev"
+              "doc"
+              "info"
+              "man"
+              "nixos"
+            ] (
+              _: {
+                enable = false;
+              }
+            );
         };
       };
     };

@@ -2,19 +2,21 @@
   den = {
     aspects = {
       "broot" = {
-        hjem = {pkgs, ...}: {
+        maid = {
+          pkgs,
+          lib,
+          ...
+        }: {
           packages = with pkgs; [
             broot
           ];
 
-          xdg = {
-            config = {
-              files = {
-                "nushell/autoload/broot.nu" = {
-                  source = pkgs.runCommand "broot-nu-init" {} ''
-                    ${lib.getExe pkgs.broot} --print-shell-function nushell > $out
-                  '';
-                };
+          file = {
+            xdg_config = {
+              "nushell/autoload/broot.nu" = {
+                source = pkgs.runCommand "broot-nu-init" {} ''
+                  ${lib.getExe pkgs.broot} --print-shell-function nushell > $out
+                '';
               };
             };
           };

@@ -3,7 +3,7 @@
     schema = {
       user = {
         classes = [
-          "hjem"
+          "maid"
         ];
 
         includes = with den.aspects; [
@@ -12,13 +12,13 @@
           carapace
           eza
           fish
-          hjem
           homePackages
           mitos
-          nix-index
           nushell
+          spicetify
           starship
           tealdeer
+          xdg
           yazi
           zellij
           zoxide

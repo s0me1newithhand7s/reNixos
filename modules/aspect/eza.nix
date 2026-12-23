@@ -2,19 +2,17 @@
   den = {
     aspects = {
       "eza" = {
-        hjem = {pkgs, ...}: {
+        maid = {pkgs, ...}: {
           packages = with pkgs; [
             eza
           ];
 
-          xdg = {
-            config = {
-              files = {
-                "nushell/autoload/eza.nu" = {
-                  text = ''
-                    $env.EZA_ICONS_AUTO = "1"
-                  '';
-                };
+          file = {
+            xdg_config = {
+              "nushell/autoload/eza.nu" = {
+                text = ''
+                  $env.EZA_ICONS_AUTO = "1"
+                '';
               };
             };
           };

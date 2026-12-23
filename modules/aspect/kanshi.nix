@@ -2,7 +2,7 @@
   den = {
     aspects = {
       "kanshi" = {
-        hjem = {
+        maid = {
           pkgs,
           lib,
           ...
@@ -11,17 +11,15 @@
             kanshi
           ];
 
-          xdg = {
-            config = {
-              files = {
-                "kanshi/config" = {
-                  text = ''
-                    profile default {
-                      output "Shenzhen KTC Technology Group AQ27H3 0x00000001" mode 2560x1440@164.998Hz position 1080,240 adaptive_sync on
-                      output "Shenzhen KTC Technology Group AF24H1             0000000000000" mode 1920x1080@179.999Hz transform 270 position 0,0 adaptive_sync on
-                    }
-                  '';
-                };
+          file = {
+            xdg_config = {
+              "kanshi/config" = {
+                text = ''
+                  profile default {
+                    output "Shenzhen KTC Technology Group AQ27H3 0x00000001" mode 2560x1440@164.998Hz position 1080,240 adaptive_sync on
+                    output "Shenzhen KTC Technology Group AF24H1             0000000000000" mode 1920x1080@179.999Hz transform 270 position 0,0 adaptive_sync on
+                  }
+                '';
               };
             };
           };
@@ -42,8 +40,15 @@
                   "graphical-session.target"
                 ];
 
+                path = [
+                  pkgs.kanshi
+                ];
+
+                script = ''
+                  exec ${lib.getExe pkgs.kanshi}
+                '';
+
                 serviceConfig = {
-                  ExecStart = lib.getExe pkgs.kanshi;
                   Restart = "always";
                   RestartSec = 2;
 

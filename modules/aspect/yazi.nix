@@ -6,401 +6,397 @@
   den = {
     aspects = {
       "yazi" = {
-        hjem = {
+        maid = {
           pkgs,
           lib,
           ...
         }: {
           packages = [
-            inputs."yazi".packages.${pkgs.stdenv.hostPlatform.system}.default
+            inputs."yazi".packages.${pkgs.stdenv.hostPlatform.system}."default"
           ];
 
-          xdg = {
-            config = {
-              files =
-                {
-                  "nushell/autoload/yazi.nu" = {
-                    text = ''
-                      def --env yz [...args] {
-                        let tmp = (mktemp -t "yazi-cwd.XXXXXX")
-                        ${lib.getExe inputs."yazi".packages.${pkgs.stdenv.hostPlatform.system}.default} ...$args --cwd-file $tmp
-                        let cwd = (open $tmp)
-                        if $cwd != "" and $cwd != $env.PWD and ($cwd | path exists) {
-                          cd $cwd
+          file = {
+            xdg_config =
+              {
+                "nushell/autoload/yazi.nu" = {
+                  text = ''
+                    def --env yz [...args] {
+                      let tmp = (mktemp -t "yazi-cwd.XXXXXX")
+                      ${lib.getExe inputs."yazi".packages.${pkgs.stdenv.hostPlatform.system}.default} ...$args --cwd-file $tmp
+                      let cwd = (open $tmp)
+                      if $cwd != "" and $cwd != $env.PWD and ($cwd | path exists) {
+                        cd $cwd
+                      }
+                      rm -fp $tmp
+                    }
+                  '';
+                };
+
+                "yazi/init.lua" = {
+                  text = ''
+                    require("full-border"):setup({ set = ui.Border(ui.Border.ROUNDED) })
+                    require("starship"):setup()
+                    require("git"):setup()
+                    require("relative-motions"):setup({ show_numbers = "relative_absolute", show_motion = true })
+                  '';
+                };
+
+                "yazi/keymap.toml" = {
+                  source = (pkgs.formats.toml {}).generate "yazi-keymap.toml" {
+                    mgr = {
+                      prepend_keymap = [
+                        {
+                          on = "R";
+                          run = "plugin rsync";
+                          desc = "Copy files using rsync";
                         }
-                        rm -fp $tmp
-                      }
-                    '';
-                  };
 
-                  "yazi/init.lua" = {
-                    text = ''
-                      require("full-border"):setup({ set = ui.Border(ui.Border.ROUNDED) })
-                      require("starship"):setup()
-                      require("git"):setup()
-                      require("relative-motions"):setup({ show_numbers = "relative_absolute", show_motion = true })
-                    '';
-                  };
+                        {
+                          on = [
+                            "c"
+                            "m"
+                          ];
+                          run = "plugin chmod";
+                          desc = "Chmod on selected files";
+                        }
 
-                  "yazi/keymap.toml" = {
-                    generator = (pkgs.formats.toml {}).generate "yazi-keymap.toml";
-                    value = {
-                      mgr = {
-                        prepend_keymap = [
-                          {
-                            on = "R";
-                            run = "plugin rsync";
-                            desc = "Copy files using rsync";
-                          }
+                        {
+                          on = "z";
+                          run = "plugin tv";
+                          desc = "Jump to a file/directory via television";
+                        }
 
-                          {
-                            on = [
-                              "c"
-                              "m"
-                            ];
-                            run = "plugin chmod";
-                            desc = "Chmod on selected files";
-                          }
+                        {
+                          on = "l";
+                          run = "plugin smart-enter";
+                          desc = "Enter child directory, or open file";
+                        }
 
-                          {
-                            on = "z";
-                            run = "plugin tv";
-                            desc = "Jump to a file/directory via television";
-                          }
+                        {
+                          on = "C";
+                          run = "plugin ouch";
+                          desc = "Compress selected files with ouch";
+                        }
 
-                          {
-                            on = "l";
-                            run = "plugin smart-enter";
-                            desc = "Enter child directory, or open file";
-                          }
+                        {
+                          on = "f";
+                          run = "plugin jump-to-char";
+                          desc = "Jump to char";
+                        }
 
-                          {
-                            on = "C";
-                            run = "plugin ouch";
-                            desc = "Compress selected files with ouch";
-                          }
+                        {
+                          on = "F";
+                          run = "plugin smart-filter";
+                          desc = "Smart filter";
+                        }
 
-                          {
-                            on = "f";
-                            run = "plugin jump-to-char";
-                            desc = "Jump to char";
-                          }
+                        {
+                          on = "p";
+                          run = "plugin smart-paste";
+                          desc = "Paste into hovered dir or cwd";
+                        }
 
-                          {
-                            on = "F";
-                            run = "plugin smart-filter";
-                            desc = "Smart filter";
-                          }
+                        {
+                          on = "M";
+                          run = "plugin mount";
+                          desc = "Open mount manager";
+                        }
 
-                          {
-                            on = "p";
-                            run = "plugin smart-paste";
-                            desc = "Paste into hovered dir or cwd";
-                          }
+                        {
+                          on = "T";
+                          run = "plugin toggle-pane max-preview";
+                          desc = "Maximize/restore preview";
+                        }
 
-                          {
-                            on = "M";
-                            run = "plugin mount";
-                            desc = "Open mount manager";
-                          }
+                        {
+                          on = [
+                            "g"
+                            "c"
+                          ];
+                          run = "plugin vcs-files";
+                          desc = "Show changed Git files";
+                        }
 
-                          {
-                            on = "T";
-                            run = "plugin toggle-pane max-preview";
-                            desc = "Maximize/restore preview";
-                          }
-
-                          {
-                            on = [
-                              "g"
-                              "c"
-                            ];
-                            run = "plugin vcs-files";
-                            desc = "Show changed Git files";
-                          }
-
-                          {
-                            on = "<C-d>";
-                            run = ''shell '${lib.getExe pkgs.ripdrag} -a -x %s' --confirm'';
-                            desc = "Drag and drop to GUI";
-                          }
-                        ];
-                      };
+                        {
+                          on = "<C-d>";
+                          run = ''shell '${lib.getExe pkgs.ripdrag} -a -x %s' --confirm'';
+                          desc = "Drag and drop to GUI";
+                        }
+                      ];
                     };
                   };
+                };
 
-                  "yazi/yazi.toml" = {
-                    generator = (pkgs.formats.toml {}).generate "yazi.toml";
-                    value = {
-                      mgr = {
-                        sort_by = "natural";
-                        sort_sensitive = true;
-                        sort_reverse = false;
-                        sort_translit = true;
-                        linemode = "size";
-                        show_hidden = true;
-                        show_symlink = true;
-                      };
+                "yazi/yazi.toml" = {
+                  source = (pkgs.formats.toml {}).generate "yazi.toml" {
+                    mgr = {
+                      sort_by = "natural";
+                      sort_sensitive = true;
+                      sort_reverse = false;
+                      sort_translit = true;
+                      linemode = "size";
+                      show_hidden = true;
+                      show_symlink = true;
+                    };
 
-                      preview = {
-                        tab_size = 4;
-                        image_filter = "catmull-rom";
-                        image_quality = 75;
-                      };
+                    preview = {
+                      tab_size = 4;
+                      image_filter = "catmull-rom";
+                      image_quality = 75;
+                    };
 
-                      input = {
-                        cursor_blink = true;
-                      };
+                    input = {
+                      cursor_blink = true;
+                    };
 
-                      opener = {
-                        play = [
-                          {
-                            run = "${lib.getExe pkgs.mpv} %s";
-                            block = true;
-                            for = "unix";
-                          }
-                        ];
+                    opener = {
+                      play = [
+                        {
+                          run = "${lib.getExe pkgs.mpv} %s";
+                          block = true;
+                          for = "unix";
+                        }
+                      ];
 
-                        view = [
-                          {
-                            run = "ms %s";
-                            block = true;
-                            for = "unix";
-                          }
-                        ];
+                      view = [
+                        {
+                          run = "ms %s";
+                          block = true;
+                          for = "unix";
+                        }
+                      ];
 
-                        edit = [
-                          {
-                            run = "ms %s";
-                            block = true;
-                            for = "unix";
-                          }
-                        ];
+                      edit = [
+                        {
+                          run = "ms %s";
+                          block = true;
+                          for = "unix";
+                        }
+                      ];
 
-                        doc = [
-                          {
-                            run = "${lib.getExe pkgs.tdf} %s";
-                            block = true;
-                            for = "unix";
-                          }
-                        ];
+                      doc = [
+                        {
+                          run = "${lib.getExe pkgs.tdf} %s";
+                          block = true;
+                          for = "unix";
+                        }
+                      ];
 
-                        hex = [
-                          {
-                            run = "${lib.getExe pkgs.hexyl} %s";
-                          }
-                        ];
+                      hex = [
+                        {
+                          run = "${lib.getExe pkgs.hexyl} %s";
+                        }
+                      ];
 
-                        exfil = [
-                          {
-                            run = "${lib.getExe pkgs.ouch} d %s";
-                            block = true;
-                            for = "unix";
-                          }
-                        ];
+                      exfil = [
+                        {
+                          run = "${lib.getExe pkgs.ouch} d %s";
+                          block = true;
+                          for = "unix";
+                        }
+                      ];
 
-                        book = [
-                          {
-                            run = "${lib.getExe pkgs.epr} %s";
-                            block = true;
-                            for = "unix";
-                          }
-                        ];
+                      book = [
+                        {
+                          run = "${lib.getExe pkgs.epr} %s";
+                          block = true;
+                          for = "unix";
+                        }
+                      ];
 
-                        dir = [
-                          {
-                            run = "${lib.getExe pkgs.broot} %s";
-                            block = true;
-                            for = "unix";
-                          }
-                        ];
+                      dir = [
+                        {
+                          run = "${lib.getExe pkgs.broot} %s";
+                          block = true;
+                          for = "unix";
+                        }
+                      ];
 
-                        open = [
-                          {
-                            run = ''${lib.getExe' pkgs.xdg-utils "xdg-open"} %s'';
-                            orphan = true;
-                            for = "unix";
-                          }
-                        ];
-                      };
+                      open = [
+                        {
+                          run = ''${lib.getExe' pkgs.xdg-utils "xdg-open"} %s'';
+                          orphan = true;
+                          for = "unix";
+                        }
+                      ];
+                    };
 
-                      open = {
-                        rules = [
-                          {
-                            mime = "video/*";
-                            use = [
-                              "play"
-                              "open"
-                            ];
-                          }
+                    open = {
+                      rules = [
+                        {
+                          mime = "video/*";
+                          use = [
+                            "play"
+                            "open"
+                          ];
+                        }
 
-                          {
-                            mime = "audio/*";
-                            use = [
-                              "play"
-                              "open"
-                            ];
-                          }
+                        {
+                          mime = "audio/*";
+                          use = [
+                            "play"
+                            "open"
+                          ];
+                        }
 
-                          {
-                            mime = "application/epub+zip";
-                            use = [
-                              "book"
-                              "edit"
-                            ];
-                          }
+                        {
+                          mime = "application/epub+zip";
+                          use = [
+                            "book"
+                            "edit"
+                          ];
+                        }
 
-                          {
-                            mime = "application/pdf";
-                            use = [
-                              "doc"
-                              "open"
-                            ];
-                          }
+                        {
+                          mime = "application/pdf";
+                          use = [
+                            "doc"
+                            "open"
+                          ];
+                        }
 
-                          {
-                            mime = "application/{octet-stream,x-executable,x-sharedlib,x-pie-executable}";
-                            use = [
-                              "hex"
-                              "open"
-                            ];
-                          }
+                        {
+                          mime = "application/{octet-stream,x-executable,x-sharedlib,x-pie-executable}";
+                          use = [
+                            "hex"
+                            "open"
+                          ];
+                        }
 
-                          {
-                            mime = "application/vnd.*";
-                            use = [
-                              "open"
-                              "edit"
-                            ];
-                          }
+                        {
+                          mime = "application/vnd.*";
+                          use = [
+                            "open"
+                            "edit"
+                          ];
+                        }
 
-                          {
-                            mime = "font/*";
-                            use = [
-                              "open"
-                              "edit"
-                            ];
-                          }
+                        {
+                          mime = "font/*";
+                          use = [
+                            "open"
+                            "edit"
+                          ];
+                        }
 
-                          {
-                            mime = "application/{zip,rar,7z*,tar*,x-tar,x-bzip*,x-gzip,x-xz}";
-                            use = [
-                              "exfil"
-                              "open"
-                            ];
-                          }
+                        {
+                          mime = "application/{zip,rar,7z*,tar*,x-tar,x-bzip*,x-gzip,x-xz}";
+                          use = [
+                            "exfil"
+                            "open"
+                          ];
+                        }
 
-                          {
-                            mime = "inode/empty";
-                            use = [
-                              "edit"
-                              "open"
-                            ];
-                          }
+                        {
+                          mime = "inode/empty";
+                          use = [
+                            "edit"
+                            "open"
+                          ];
+                        }
 
-                          {
-                            mime = "text/";
-                            use = [
-                              "edit"
-                              "open"
-                            ];
-                          }
+                        {
+                          mime = "text/";
+                          use = [
+                            "edit"
+                            "open"
+                          ];
+                        }
 
-                          {
-                            mime = "";
-                            use = [
-                              "dir"
-                              "edit"
-                              "open"
-                            ];
-                          }
-                        ];
-                      };
+                        {
+                          mime = "";
+                          use = [
+                            "dir"
+                            "edit"
+                            "open"
+                          ];
+                        }
+                      ];
+                    };
 
-                      plugin = {
-                        prepend_fetchers = [
-                          {
-                            id = "git";
-                            url = "";
-                            run = "git";
-                            group = "git";
-                          }
+                    plugin = {
+                      prepend_fetchers = [
+                        {
+                          id = "git";
+                          url = "";
+                          run = "git";
+                          group = "git";
+                        }
 
-                          {
-                            id = "git";
-                            url = "/";
-                            run = "git";
-                            group = "git";
-                          }
-                        ];
+                        {
+                          id = "git";
+                          url = "/";
+                          run = "git";
+                          group = "git";
+                        }
+                      ];
 
-                        prepend_previewers = [
-                          {
-                            mime = "application/{zip,tar,bzip2,7z,rar,xz,zstd,java-archive}";
-                            run = "ouch --show-file-icons";
-                          }
+                      prepend_previewers = [
+                        {
+                          mime = "application/{zip,tar,bzip2,7z,rar,xz,zstd,java-archive}";
+                          run = "ouch --show-file-icons";
+                        }
 
-                          {
-                            url = ".md";
-                            run = ''piper -- CLICOLOR_FORCE=1 ${lib.getExe pkgs.glow} -w=$w -s=dark "$1"'';
-                          }
+                        {
+                          url = ".md";
+                          run = ''piper -- CLICOLOR_FORCE=1 ${lib.getExe pkgs.glow} -w=$w -s=dark "$1"'';
+                        }
 
-                          {
-                            url = ".{csv,tsv,json,parquet}";
-                            run = "duckdb";
-                          }
+                        {
+                          url = ".{csv,tsv,json,parquet}";
+                          run = "duckdb";
+                        }
 
-                          {
-                            url = ".sqlite3";
-                            run = ''piper -- ${lib.getExe pkgs.sqlite} "$1" ".schema"'';
-                          }
+                        {
+                          url = ".sqlite3";
+                          run = ''piper -- ${lib.getExe pkgs.sqlite} "$1" ".schema"'';
+                        }
 
-                          {
-                            mime = "application/{octet-stream,x-executable,x-sharedlib,x-pie-executable}";
-                            run = ''piper -- ${lib.getExe pkgs.hexyl} --border=none --color=always "$1"'';
-                          }
+                        {
+                          mime = "application/{octet-stream,x-executable,x-sharedlib,x-pie-executable}";
+                          run = ''piper -- ${lib.getExe pkgs.hexyl} --border=none --color=always "$1"'';
+                        }
 
-                          {
-                            url = ".docx";
-                            run = ''piper -- ${lib.getExe pkgs.docx2txt} "$1" -'';
-                          }
+                        {
+                          url = ".docx";
+                          run = ''piper -- ${lib.getExe pkgs.python3Packages.docx2txt} "$1" -'';
+                        }
 
-                          {
-                            mime = "{audio,video,image}/*";
-                            run = "mediainfo";
-                          }
-                        ];
-                      };
+                        {
+                          mime = "{audio,video,image}/*";
+                          run = "mediainfo";
+                        }
+                      ];
                     };
                   };
-                }
-                // builtins.listToAttrs (
-                  map (
-                    name:
-                      lib.nameValuePair "yazi/plugins/${name}.yazi" {
-                        source = pkgs.yaziPlugins.${name};
-                      }
-                  ) [
-                    "starship"
-                    "rsync"
-                    "git"
-                    "chmod"
-                    "full-border"
-                    "ouch"
-                    "piper"
-                    "smart-enter"
-                    "jump-to-char"
-                    "relative-motions"
-                    "smart-filter"
-                    "smart-paste"
-                    "mount"
-                    "toggle-pane"
-                    "vcs-files"
-                    "mediainfo"
-                    "duckdb"
-                  ]
-                );
-            };
+                };
+              }
+              // builtins.listToAttrs (
+                map (
+                  name:
+                    lib.nameValuePair "yazi/plugins/${name}.yazi" {
+                      source = pkgs.yaziPlugins.${name};
+                    }
+                ) [
+                  "starship"
+                  "rsync"
+                  "git"
+                  "chmod"
+                  "full-border"
+                  "ouch"
+                  "piper"
+                  "smart-enter"
+                  "jump-to-char"
+                  "relative-motions"
+                  "smart-filter"
+                  "smart-paste"
+                  "mount"
+                  "toggle-pane"
+                  "vcs-files"
+                  "mediainfo"
+                  "duckdb"
+                ]
+              );
           };
         };
       };

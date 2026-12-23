@@ -2,19 +2,30 @@
   den = {
     users = {
       "root" = {
-        excludes = with den.batteries; [
-          define-user
-        ];
+        excludes =
+          (
+            with den.batteries; [
+              define-user
+            ]
+          )
+          ++ (
+            with den.aspects; [
+              spicetify
+              xdg
+            ]
+          );
       };
+    };
 
-      aspects = {
-        "root" = {
-          nixos = {pkgs, ...}: {
-            users = {
-              hashedPassword = "!";
-              shell = "${pkgs.shadow}/bin/nologin";
-            };
-          };
+    aspects = {
+      "root" = {
+        users = {
+          pkgs,
+          lib,
+          ...
+        }: {
+          hashedPassword = "!";
+          shell = "${lib.getExe' pkgs.shadow "nologin"}";
         };
       };
     };

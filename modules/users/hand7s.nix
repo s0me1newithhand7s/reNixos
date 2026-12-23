@@ -1,4 +1,8 @@
-{den, ...}: {
+{
+  den,
+  lib,
+  ...
+}: {
   den = {
     users = {
       "hand7s" = {
@@ -13,38 +17,41 @@
     };
 
     aspects = {
-      "hand7s" = {
-        nixos = {
-          users = {
-            # FIXME: use age 
-            password = "pass";
-            extraGroups = [
-              "i2c"
-            ];
-          };
+      "hand7s" = {host, ...}: {
+        users = {
+          password = "pass"; # no real pass given :)
+          extraGroups = [
+            "i2c"
+          ];
         };
-      };
 
-      "hand7s@ada" = {
-        includes = with den.aspects; [
-          amoret
-          direnv
-          fastfetch
-          freesmlauncher
-          ghostty
-          git
-          gitui
-          gtk
-          iamb
-          kanshi
-          librewolf
-          mpv
-          noctalia
-          tidemail
-          retroarch
-          spicetify
-          xdg
-        ];
+        includes =
+          (
+            with den.aspects; [
+              direnv
+              fastfetch
+              git
+              gitui
+              iamb
+              tidemail
+            ]
+          )
+          ++ lib.optionals (
+            host.desktop or false
+          ) (
+            with den.aspects; [
+              amoret
+              freesmlauncher
+              ghostty
+              kanshi
+              librewolf
+              mpv
+              noctalia
+              retroarch
+              spicetify
+              xdg
+            ]
+          );
       };
     };
   };

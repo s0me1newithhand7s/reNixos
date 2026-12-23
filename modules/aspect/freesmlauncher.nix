@@ -6,7 +6,7 @@
   den = {
     aspects = {
       "freesmlauncher" = {
-        hjem = {pkgs, ...}: {
+        maid = {pkgs, ...}: {
           packages = [
             (
               inputs."freesm".packages.${pkgs.stdenv.hostPlatform.system}.freesmlauncher.override {

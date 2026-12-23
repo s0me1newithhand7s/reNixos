@@ -1,6 +1,6 @@
 {inputs, ...}: {
   imports = [
-    inputs."flake-file".flakeModules.default
+    inputs."flake-file".flakeModules."default"
   ];
 
   flake-file = {
@@ -15,7 +15,7 @@
         type = "github";
         owner = "nixos";
         repo = "nixpkgs";
-        ref = "nixos-unstable";
+        ref = "nixos-unstable-small";
       };
 
       "flake-parts" = {
@@ -40,6 +40,17 @@
         type = "github";
         owner = "denful";
         repo = "den";
+      };
+
+      "nix-maid" = {
+        type = "git";
+        url = "https://codeberg.org/viperml/nix-maid";
+      };
+
+      "nixos-wsl" = {
+        type = "github";
+        owner = "nix-community";
+        repo = "nixos-wsl";
       };
     };
   };

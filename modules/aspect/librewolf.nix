@@ -2,13 +2,7 @@
   den = {
     aspects = {
       "librewolf" = {
-        hjem = {pkgs, ...}: {
-          environment = {
-            sessionVariables = {
-              MOZ_ENABLE_WAYLAND = "1";
-            };
-          };
-
+        maid = {pkgs, ...}: {
           packages = with pkgs; [
             (
               librewolf.override {

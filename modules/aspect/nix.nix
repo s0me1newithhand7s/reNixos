@@ -40,7 +40,17 @@
     aspects = {
       "nix" = {
         nixos = {pkgs, ...}: {
+          nixpkgs = {
+            config = {
+              allowUnfree = true;
+            };
+          };
+
           nix = {
+            channel = {
+              enable = false;
+            };
+
             package = with pkgs.nixVersions; git;
             settings = config."flake-file".nixConfig;
           };

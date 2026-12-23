@@ -6,7 +6,7 @@
   den = {
     aspects = {
       "ghostty" = {
-        hjem = {
+        maid = {
           pkgs,
           lib,
           ...
@@ -15,32 +15,30 @@
             inputs."ghostty".packages.${pkgs.stdenv.hostPlatform.system}."ghostty"
           ];
 
-          xdg = {
-            config = {
-              files = {
-                "ghostty/config" = {
-                  text =
-                    lib.generators.toKeyValue {
-                      mkKeyValue = lib.generators.mkKeyValueDefault {} " = ";
-                      listsAsDuplicateKeys = true;
-                    } {
-                      theme = "noctalia";
-                      bell-features = "system";
-                      command = "nu";
-                      background-blur = true;
-                      confirm-close-surface = false;
-                      cursor-style-blink = true;
-                      cursor-style = "bar";
-                      mouse-hide-while-typing = true;
-                      working-directory = "home";
-                      window-save-state = "never";
-                      window-inherit-working-directory = false;
-                      keybind = [
-                        "ctrl+shift+d=new_split:right"
-                        "ctrl+shift+a=new_split:down"
-                      ];
-                    };
-                };
+          file = {
+            xdg_config = {
+              "ghostty/config" = {
+                text =
+                  lib.generators.toKeyValue {
+                    mkKeyValue = lib.generators.mkKeyValueDefault {} " = ";
+                    listsAsDuplicateKeys = true;
+                  } {
+                    theme = "noctalia";
+                    bell-features = "system";
+                    command = "nu";
+                    background-blur = true;
+                    confirm-close-surface = false;
+                    cursor-style-blink = true;
+                    cursor-style = "bar";
+                    mouse-hide-while-typing = true;
+                    working-directory = "home";
+                    window-save-state = "never";
+                    window-inherit-working-directory = false;
+                    keybind = [
+                      "ctrl+shift+d=new_split:right"
+                      "ctrl+shift+a=new_split:down"
+                    ];
+                  };
               };
             };
           };
