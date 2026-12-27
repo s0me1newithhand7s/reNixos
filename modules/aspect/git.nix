@@ -1,11 +1,8 @@
-{den, ...}: {
+_: {
   den = {
     aspects = {
       "git" = {
-        maid = {
-          pkgs,
-          ...
-        }: {
+        maid = {pkgs, ...}: {
           packages = with pkgs; [
             gitMinimal
           ];
@@ -14,10 +11,6 @@
             xdg_config = {
               "git/config" = {
                 source = (pkgs.formats.gitIni {}).generate "git-config" {
-                  commit = {
-                    gpgSign = true;
-                  };
-
                   push = {
                     autoSetupRemote = true;
                   };

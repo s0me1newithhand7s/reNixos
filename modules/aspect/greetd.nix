@@ -1,20 +1,31 @@
-{den, ...}: {
+_: {
   den = {
     aspects = {
-      "greetd" = {
-        nixos = {
-          pkgs,
-          lib,
-          ...
-        }: {
+      "greeter" = {
+        nixos = {config, ...}: {
           services = {
-            greetd = {
-              enable = true;
-              restart = false;
-              settings = {
-                default_session = {
-                  command = "${lib.getExe pkgs.tuigreet} --greet-align center -r -t -c '${lib.getExe pkgs.uwsm} start select'";
-                  user = "greeter";
+            displayManager = {
+              noctalia-greeter = {
+                enable = true;
+
+                cursorTheme = {
+                  package = config.stylix.cursor.package;
+                  name = config.stylix.cursor.name;
+                };
+
+                settings = {
+                  appearance = {
+                    scheme = "Noctalia";
+                    theme_mode = "dark";
+                    wallpaper = {
+                      path = "${config.stylix.image}";
+                      fill_mode = "crop";
+                    };
+                  };
+
+                  session = {
+                    default = "Umbriel (uwsm-managed)";
+                  };
                 };
               };
             };

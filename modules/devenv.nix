@@ -39,14 +39,6 @@
                     "*.nix"
                   ];
                 };
-
-                "typstyle" = {
-                  enable = true;
-                  priority = 2;
-                  includes = [
-                    "*.typ"
-                  ];
-                };
               };
 
               settings = {
@@ -54,7 +46,6 @@
                   on-unmatched = "warn";
                   excludes = [
                     "secrets/*"
-                    ".sops.yaml"
                     ".gitignore"
                   ];
                 };
@@ -86,10 +77,6 @@
                 enable = true;
               };
 
-              "typstyle" = {
-                enable = true;
-              };
-
               "gitlint" = {
                 enable = true;
               };
@@ -106,7 +93,6 @@
             pull = [
               "nix-community"
               "chaotic-cx"
-              "hyprland"
               "ghostty"
               "devenv"
               "zellij"
@@ -122,6 +108,16 @@
             pkgs.cachix
             config.agenix-rekey.package
           ];
+
+          languages = {
+            nix = {
+              enable = true;
+              lsp = {
+                enable = true;
+                package = pkgs.nixd;
+              };
+            };
+          };
         };
       };
     };
@@ -133,12 +129,6 @@
         type = "github";
         owner = "cachix";
         repo = "devenv";
-
-        inputs = {
-          "nixpkgs" = {
-            follows = "nixpkgs";
-          };
-        };
       };
 
       "devenv-root" = {
@@ -158,16 +148,16 @@
         repo = "nix-mk-shell-bin";
       };
 
+      "git-hooks" = {
+        type = "github";
+        owner = "cachix";
+        repo = "git-hooks.nix";
+      };
+
       "treefmt-nix" = {
         type = "github";
         owner = "numtide";
         repo = "treefmt-nix";
-
-        inputs = {
-          "nixpkgs" = {
-            follows = "nixpkgs";
-          };
-        };
       };
     };
   };

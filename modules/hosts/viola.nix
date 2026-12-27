@@ -5,6 +5,7 @@
         system = "x86_64-linux";
 
         desktop = true;
+        ram = "8G";
         disk = "/dev/disk/by-id/ata-EAGET_SSD_256GB_EAGET20250505V00003";
 
         includes = with den.aspects; [

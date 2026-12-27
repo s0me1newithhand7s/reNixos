@@ -1,10 +1,10 @@
 # DO-NOT-EDIT. This file was auto-generated using github:denful/flake-file.
 # Use `nix run .#write-flake` to regenerate it.
 {
-  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
+  outputs = inputs: inputs.flake-parts.lib.mkFlake {inherit inputs;} (inputs.import-tree ./modules);
 
   nixConfig = {
-    allowed-users = [ "@wheel" ];
+    allowed-users = ["@wheel"];
     auto-optimise-store = true;
     experimental-features = [
       "nix-command"
@@ -49,13 +49,22 @@
       owner = "s0me1newithhand7s";
       repo = "amoret";
       inputs = {
-        cachix.inputs.devenv.follows = "devenv";
+        cachix.inputs = {
+          devenv.follows = "devenv";
+          git-hooks.follows = "git-hooks";
+        };
         devenv.follows = "devenv";
         devenv-root.follows = "devenv-root";
         flake-parts.follows = "flake-parts";
         nixpkgs.follows = "nixpkgs";
         treefmt-nix.follows = "treefmt-nix";
       };
+    };
+    basalt = {
+      type = "github";
+      owner = "basalt-rs";
+      repo = "basalt-cli";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     chaotic = {
       type = "github";
@@ -76,8 +85,9 @@
       inputs = {
         flake-parts.follows = "flake-parts";
         ghostty.follows = "ghostty";
-        nixpkgs.follows = "nixpkgs";
+        git-hooks.follows = "git-hooks";
         nixd.inputs.treefmt-nix.follows = "treefmt-nix";
+        nixpkgs.follows = "nixpkgs";
       };
     };
     devenv-root = {
@@ -113,6 +123,12 @@
       repo = "ghostty";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    git-hooks = {
+      type = "github";
+      owner = "cachix";
+      repo = "git-hooks.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     import-tree = {
       type = "github";
       owner = "denful";
@@ -124,6 +140,15 @@
       repo = "lanzaboote";
       ref = "v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    llm-agents = {
+      type = "github";
+      owner = "numtide";
+      repo = "llm-agents.nix";
+      inputs = {
+        flake-parts.follows = "flake-parts";
+        nixpkgs.follows = "nixpkgs";
+      };
     };
     mitos = {
       type = "github";
@@ -210,6 +235,12 @@
       owner = "numtide";
       repo = "treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    tv-yazi = {
+      type = "github";
+      owner = "cap153";
+      repo = "tv.yazi";
+      flake = false;
     };
     umbriel = {
       type = "github";

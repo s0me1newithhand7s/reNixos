@@ -1,24 +1,11 @@
-{den, ...}: {
+_: {
   den = {
     aspects = {
       "fastfetch" = {
-        maid = {
-          pkgs,
-          lib,
-          ...
-        }: {
-          packages = with pkgs;
-            [
-              fastfetch-unwrapped
-            ]
-            ++ [
-              (
-                pkgs.writeShellApplication {
-                  name = "bunnyfetch";
-                  text = "${lib.getExe pkgs.fastfetch-unwrapped} --config $XDG_CONFIG_DIR/fastfetch/bunnyfetch/config.jsonc";
-                }
-              )
-            ];
+        maid = {pkgs, ...}: {
+          packages = with pkgs; [
+            fastfetch-unwrapped
+          ];
 
           file = {
             xdg_config = {

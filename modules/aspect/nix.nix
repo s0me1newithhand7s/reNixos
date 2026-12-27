@@ -1,8 +1,4 @@
-{
-  config,
-  den,
-  ...
-}: {
+{config, ...}: {
   flake-file = {
     nixConfig = {
       max-jobs = "auto";
@@ -34,11 +30,7 @@
   den = {
     aspects = {
       "nix" = {
-        nixos = {
-          lib,
-          pkgs,
-          ...
-        }: {
+        nixos = {pkgs, ...}: {
           nixpkgs = {
             config = {
               allowUnfree = true;

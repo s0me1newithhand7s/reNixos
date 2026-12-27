@@ -1,4 +1,4 @@
-{den, ...}: {
+_: {
   den = {
     aspects = {
       "upower" = {
@@ -6,9 +6,9 @@
           services = {
             upower = {
               enable = true;
-              percentageLow = 15;
-              percentageCritical = 5;
-              percentageAction = 3;
+              percentageLow = 20;
+              percentageCritical = 10;
+              percentageAction = 5;
               criticalPowerAction = "PowerOff";
             };
           };

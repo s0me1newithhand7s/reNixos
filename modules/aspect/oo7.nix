@@ -1,8 +1,8 @@
-{den, ...}: {
+_: {
   den = {
     aspects = {
       "oo7" = {
-        nixos = {...}: {
+        nixos = _: {
           services = {
             oo7 = {
               enable = true;

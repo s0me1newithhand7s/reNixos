@@ -1,4 +1,4 @@
-{den, ...}: {
+_: {
   den = {
     aspects = {
       "xdg" = {
@@ -8,9 +8,20 @@
               enable = true;
               extraPortals = with pkgs; [
                 xdg-desktop-portal-gtk
-                xdg-desktop-portal-gnome
                 xdg-desktop-portal-termfilechooser
               ];
+
+              config = {
+                common = {
+                  default = [
+                    "gtk"
+                  ];
+
+                  "org.freedesktop.impl.portal.FileChooser" = [
+                    "termfilechooser"
+                  ];
+                };
+              };
             };
           };
         };
@@ -42,15 +53,6 @@
                   open_mode=suggested
                   save_mode=last
                 '';
-              };
-
-              "xdg-desktop-portal/portals.conf" = {
-                source = (pkgs.formats.ini {}).generate "portals.conf" {
-                  preferred = {
-                    default = "gtk";
-                    "org.freedesktop.impl.portal.FileChooser" = "termfilechooser";
-                  };
-                };
               };
             };
           };

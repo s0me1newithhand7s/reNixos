@@ -1,8 +1,4 @@
-{
-  inputs,
-  den,
-  ...
-}: {
+{inputs, ...}: {
   den = {
     aspects = {
       "disko" = {
@@ -159,6 +155,16 @@
                                   inherit
                                     mountOptions
                                     ;
+                                };
+
+                                "/swap" = {
+                                  swap = {
+                                    swapfile = {
+                                      size = host.ram;
+                                      priority = "0";
+                                      resumeDevice = true;
+                                    };
+                                  };
                                 };
                               };
                           };

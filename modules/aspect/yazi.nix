@@ -1,8 +1,4 @@
-{
-  inputs,
-  den,
-  ...
-}: {
+{inputs, ...}: {
   den = {
     aspects = {
       "yazi" = {
@@ -41,6 +37,10 @@
                   '';
                 };
 
+                "yazi/plugins/tv.yazi" = {
+                  source = inputs."tv-yazi";
+                };
+
                 "yazi/keymap.toml" = {
                   source = (pkgs.formats.toml {}).generate "yazi-keymap.toml" {
                     mgr = {
@@ -56,14 +56,24 @@
                             "c"
                             "m"
                           ];
+
                           run = "plugin chmod";
                           desc = "Chmod on selected files";
                         }
 
                         {
-                          on = "z";
+                          on = "Z";
                           run = "plugin tv";
                           desc = "Jump to a file/directory via television";
+                        }
+
+                        {
+                          on = [
+                            "<Space>"
+                            "f"
+                          ];
+                          run = "plugin tv";
+                          desc = "File picker via television";
                         }
 
                         {
@@ -113,6 +123,7 @@
                             "g"
                             "c"
                           ];
+
                           run = "plugin vcs-files";
                           desc = "Show changed Git files";
                         }
@@ -121,6 +132,97 @@
                           on = "<C-d>";
                           run = ''shell '${lib.getExe pkgs.ripdrag} -a -x %s' --confirm'';
                           desc = "Drag and drop to GUI";
+                        }
+
+                        {
+                          on = "%";
+                          run = "toggle_all --state=on";
+                          desc = "Select all files";
+                        }
+
+                        {
+                          on = ",";
+                          run = "escape --select";
+                          desc = "Clear selection";
+                        }
+
+                        {
+                          on = [
+                            "g"
+                            "e"
+                          ];
+
+                          run = "arrow bot";
+                          desc = "Go to bottom";
+                        }
+
+                        {
+                          on = [
+                            "g"
+                            "h"
+                          ];
+
+                          run = "leave";
+                          desc = "Go to parent dir";
+                        }
+
+                        {
+                          on = [
+                            "g"
+                            "l"
+                          ];
+
+                          run = "plugin smart-enter";
+                          desc = "Enter child dir or open";
+                        }
+
+                        {
+                          on = [
+                            "g"
+                            "s"
+                          ];
+
+                          run = "arrow top";
+                          desc = "Go to top";
+                        }
+
+                        {
+                          on = [
+                            "<Space>"
+                            "f"
+                          ];
+
+                          run = "plugin tv";
+                          desc = "File picker via television";
+                        }
+
+                        {
+                          on = [
+                            "<Space>"
+                            "s"
+                          ];
+
+                          run = "search --via=rg";
+                          desc = "Search file contents via ripgrep";
+                        }
+
+                        {
+                          on = [
+                            "<Space>"
+                            "y"
+                          ];
+
+                          run = [
+                            "copy path"
+                          ];
+
+                          desc = "Copy path to clipboard";
+                        }
+
+                        {
+                          on = "U";
+                          run = "unyank";
+                          desc = "Cancel yank/cut status";
                         }
                       ];
                     };
@@ -137,6 +239,10 @@
                       linemode = "size";
                       show_hidden = true;
                       show_symlink = true;
+                    };
+
+                    flavor = {
+                      use = "noctalia";
                     };
 
                     preview = {
@@ -409,6 +515,13 @@
         type = "github";
         owner = "sxyazi";
         repo = "yazi";
+      };
+
+      "tv-yazi" = {
+        type = "github";
+        owner = "cap153";
+        repo = "tv.yazi";
+        flake = false;
       };
     };
   };

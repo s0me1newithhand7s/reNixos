@@ -5,6 +5,7 @@
         system = "x86_64-linux";
 
         desktop = true;
+        ram = "32G";
         disk = "/dev/disk/by-id/nvme-KINGSTON_SKC3000S_1024G_AA000000000000000013";
 
         includes = with den.aspects; [
@@ -98,8 +99,6 @@
 
             kernelParams = [
               "amd_pstate=active"
-              "video=DP-1:1920x1080@180D,rotate=270"
-              "video=DP-2:2560x1440@165D"
               "iommu=pt"
               "amdgpu.gpu_recovery=1"
               "amdgpu.dcdebugmask=0x10"
@@ -148,10 +147,6 @@
               initrd = {
                 enable = true;
               };
-            };
-
-            bluetooth = {
-              enable = true;
             };
 
             cpu = {

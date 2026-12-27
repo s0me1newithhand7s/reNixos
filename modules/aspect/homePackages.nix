@@ -1,4 +1,4 @@
-{den, ...}: {
+_: {
   den = {
     aspects = {
       "homePackages" = {
@@ -14,6 +14,7 @@
               bottom
               dua
               dust
+              gping
               fd
               hyperfine
               procs
@@ -34,7 +35,7 @@
               bubblewrap
 
               (
-                ungoogled-chromium.override {
+                chromium.override {
                   enableWideVine = true;
                   commandLineArgs = [
                     "--ozone-platform-hint=auto"
@@ -81,10 +82,18 @@
               )
 
               proton-pass
+              parsec-bin
               umu-launcher
               twitch-tui
               trippy
               wiremix
+              wl-screenrec
+              slurp
+              ffmpeg
+              yubikey-manager
+              yubikey-personalization
+              yubico-piv-tool
+              yubikey-touch-detector
             ];
         };
       };

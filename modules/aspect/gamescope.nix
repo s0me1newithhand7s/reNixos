@@ -1,8 +1,8 @@
-{den, ...}: {
+_: {
   den = {
     aspects = {
       "gamescope" = {
-        nixos = {pkgs, ...}: {
+        nixos = _: {
           programs = {
             gamescope = {
               enable = true;

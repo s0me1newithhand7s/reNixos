@@ -1,8 +1,4 @@
-{
-  inputs,
-  den,
-  ...
-}: {
+{inputs, ...}: {
   den = {
     aspects = {
       "stylix" = {
@@ -15,7 +11,7 @@
             enable = true;
             autoEnable = true;
             polarity = "dark";
-            image = "../../dist/wallpaper.png";
+            image = ../../dist/wallpaper.jpg;
             cursor = {
               name = "Bibata-Modern-Amber";
               package = pkgs.bibata-cursors;
@@ -36,13 +32,13 @@
               };
 
               sansSerif = {
-                package = pkgs.nerd-fonts.roboto-mono;
-                name = "RobotoMono Nerd Font";
+                package = pkgs.nerd-fonts.arimo;
+                name = "Arimo Nerd Font Propo";
               };
 
               serif = {
                 package = pkgs.nerd-fonts.tinos;
-                name = "Tinos Nerd Font";
+                name = "Tinos Nerd Font Propo";
               };
 
               emoji = {

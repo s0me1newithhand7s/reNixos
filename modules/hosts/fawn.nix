@@ -6,6 +6,7 @@
 
         desktop = true;
         vm = true;
+        ram = "8G";
         disk = "/dev/vda";
 
         includes = with den.aspects; [

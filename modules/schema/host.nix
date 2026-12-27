@@ -12,9 +12,9 @@
           ]
           ++ (
             with den.aspects; [
-              age
               bash
               binsh
+              btrfs
               console
               corePackages
               defaultPackages
@@ -33,6 +33,7 @@
               nix-index
               nixos-cli
               ntpd-rs
+              netbird
               oomd
               polkit
               preservation
@@ -50,7 +51,7 @@
             with den.aspects; [
               gamemode
               gamescope
-              greetd
+              greeter
               irqbalance
               kmscon
               mesa-git
@@ -63,6 +64,8 @@
               throne
               tuned
               bluetooth
+              pcscd
+              yubikey-touch-detector
             ]
           );
 

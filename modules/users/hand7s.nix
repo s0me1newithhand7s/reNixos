@@ -33,6 +33,8 @@
               gitui
               iamb
               tidemail
+              face
+              basalt
             ]
           )
           ++ lib.optionals (
@@ -49,6 +51,8 @@
               retroarch
               spicetify
               xdg
+              pi-agent
+              lisgd
             ]
           );
       };

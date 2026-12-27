@@ -1,8 +1,4 @@
-{
-  inputs,
-  den,
-  ...
-}: {
+{inputs, ...}: {
   den = {
     aspects = {
       "noctalia" = {
@@ -19,184 +15,462 @@
             xdg_config = {
               "noctalia/config.toml" = {
                 source = (pkgs.formats.toml {}).generate "config.toml" {
-                  shell = {
-                    app_icon_colorize = true;
-                    avatar_path = "/home/hand7s/Pictures/pfp4_mini.jpg";
-                    clipboard_enabled = false;
-                    corner_radius_scale = 1.5;
-                    launch_apps_custom_command = "uwsm-app -- $CMD";
-                    time_format = "{:%H:%M}";
+                  audio = {
+                    spectrum_frame_rate = 120;
+                  };
 
-                    animation = {
-                      enabled = true;
+                  bar = {
+                    default = {
+                      capsule = true;
+                      end = [
+                        "network "
+                        "keyboard_layout "
+                        "spacer_2 "
+                        "privacy "
+                        "battery "
+                        "input_volume "
+                        "output_volume "
+                        "spacer_2 "
+                        "tray "
+                        "notifications "
+                      ];
+
+                      margin_ends = 0;
+                      panel_overlap = 0;
+                      position = "right ";
+                      start = [
+                        "control-center "
+                        "workspaces "
+                        "media "
+                      ];
+                      thickness = 33;
+                    };
+                  };
+
+                  brightness = {
+                    sync_all_monitors = true;
+                  };
+
+                  calendar = {
+                    enabled = true;
+                  };
+
+                  control_center = {
+                    sidebar = "full";
+                    sidebar_section = "full";
+                    calendar = {
+                      show_week_numbers = true;
+                    };
+                  };
+
+                  desktop_widgets = {
+                    schema_version = 2;
+                    widget_order = [
+                      "desktop-widget-0000000000000001"
+                      "desktop-widget-0000000000000002"
+                      "desktop-widget-0000000000000003"
+                      "desktop-widget-0000000000000004"
+                      "desktop-widget-0000000000000005"
+                      "desktop-widget-0000000000000006"
+                      "desktop-widget-0000000000000007"
+                    ];
+
+                    grid = {
+                      cell_size = 16;
+                      major_interval = 4;
+                      visible = true;
                     };
 
-                    panel = {
-                      control_center_placement = "attached";
-                      launcher_placement = "floating";
-                      launcher_position = "bottom_center";
-                      open_near_click_control_center = true;
+                    widget = {
+                      "desktop-widget-0000000000000001" = {
+                        box_height = 128.0;
+                        box_width = 896.0;
+                        cx = 640.0;
+                        cy = 240.0;
+                        output = "*";
+                        placement_height = 800.0;
+                        placement_width = 1280.0;
+                        rotation = 0.0;
+                        type = "clock";
+                        settings = {
+                          background = false;
+                          background_color = "surface";
+                          background_opacity = 0.01;
+                          background_padding = 0;
+                          background_radius = 12;
+                          center_text = true;
+                          circle = true;
+                          clock_style = "digital";
+                          color = "on_surface";
+                          font_family = "";
+                          format = "%H:%M:%S";
+                          shadow = false;
+                          show_seconds = true;
+                          timezone = "";
+                        };
+                      };
+
+                      "desktop-widget-0000000000000002" = {
+                        box_height = 64.0;
+                        box_width = 144.0;
+                        cx = 888.0;
+                        cy = 368.0;
+                        output = "*";
+                        placement_height = 800.0;
+                        placement_width = 1280.0;
+                        rotation = 0.0;
+                        type = "weather";
+                        settings = {
+                          background = false;
+                          background_opacity = 0.01;
+                          background_padding = 10;
+                          shadow = false;
+                        };
+                      };
+
+                      "desktop-widget-0000000000000003" = {
+                        box_height = 64.0;
+                        box_width = 1200.0;
+                        cx = 624.0;
+                        cy = 752.0000610351562;
+                        output = "*";
+                        placement_height = 800.0;
+                        placement_width = 1280.0;
+                        rotation = 0.0;
+                        type = "audio_visualizer";
+                        settings = {
+                          background_opacity = 1.0;
+                          background_padding = 0;
+                          bands = 64;
+                          color_2 = "on_primary_container";
+                          reversed = true;
+                          show_wave = false;
+                          show_when_idle = true;
+                        };
+                      };
+
+                      "desktop-widget-0000000000000004" = {
+                        box_height = 224.0;
+                        box_width = 128.0;
+                        cx = 1088.0;
+                        cy = 576.0;
+                        output = "*";
+                        placement_height = 800.0;
+                        placement_width = 1280.0;
+                        rotation = 0.0;
+                        type = "media_player";
+                        settings = {
+                          album_art_background = true;
+                          audio_visualizer = false;
+                          background_opacity = 1.0;
+                          background_padding = 10;
+                          hide_when_no_media = false;
+                          layout = "horizontal";
+                        };
+                      };
+
+                      "desktop-widget-0000000000000005" = {
+                        box_height = 64.0;
+                        box_width = 640.0;
+                        cx = 640.0;
+                        cy = 112.0;
+                        output = "*";
+                        placement_height = 800.0;
+                        placement_width = 1280.0;
+                        rotation = 0.0;
+                        type = "clock";
+                        settings = {
+                          background = false;
+                          format = "%A, %B %-d";
+                          shadow = false;
+                        };
+                      };
+
+                      "desktop-widget-0000000000000006" = {
+                        box_height = 128.0;
+                        box_width = 256.0;
+                        cx = 160.0;
+                        cy = 640.0;
+                        output = "*";
+                        placement_height = 800.0;
+                        placement_width = 1280.0;
+                        rotation = 0.0;
+                        type = "sysmon";
+                        settings = {
+                          background_opacity = 1.0;
+                          background_padding = 0;
+                          stat = "cpu_usage";
+                          stat2 = "cpu_temp";
+                        };
+                      };
+
+                      "desktop-widget-0000000000000007" = {
+                        box_height = 128.0;
+                        box_width = 256.0;
+                        cx = 160.0;
+                        cy = 496.0;
+                        output = "*";
+                        placement_height = 800.0;
+                        placement_width = 1280.0;
+                        rotation = 0.0;
+                        type = "sysmon";
+                        settings = {
+                          background_opacity = 1.0;
+                          background_padding = 0;
+                          stat = "gpu_usage";
+                          stat2 = "gpu_temp";
+                        };
+                      };
+                    };
+                  };
+
+                  dock = {
+                    active_monitor_only = true;
+                    cross_axis_padding = 0;
+                    enabled = true;
+                    icon_size = 36;
+                    item_spacing = 16;
+                    launcher_position = "end";
+                    magnification_scale = 2.0;
+                    main_axis_padding = 24;
+                    reserve_space = false;
+                    show_dots = true;
+                    smart_auto_hide = true;
+                  };
+
+                  location = {
+                    address = "Kazan, Russia";
+                  };
+
+                  lockscreen = {
+                    dnd = true;
+                    transition = ["fade"];
+                  };
+
+                  lockscreen_widgets = {
+                    enabled = true;
+                    schema_version = 2;
+                    widget_order = [
+                      "lockscreen-login-box"
+                      "lockscreen-widget-0000000000000001"
+                      "lockscreen-widget-0000000000000003"
+                      "lockscreen-widget-0000000000000004"
+                    ];
+
+                    grid = {
+                      cell_size = 16;
+                      major_interval = 4;
+                      visible = true;
+                    };
+
+                    widget = {
+                      "lockscreen-login-box" = {
+                        box_height = 70.0;
+                        box_width = 272.0;
+                        cx = 640.0;
+                        cy = 752.0000610351562;
+                        output = "*";
+                        placement_height = 800.0;
+                        placement_width = 1280.0;
+                        rotation = 0.0;
+                        type = "login_box";
+                        settings = {
+                          background_color = "surface_container";
+                          background_opacity = 0.0;
+                          background_radius = 12.0;
+                          center_password_text = true;
+                          input_opacity = 1.0;
+                          input_radius = 6.0;
+                          layout = "compact";
+                          show_caps_lock = true;
+                          show_keyboard_layout = true;
+                          show_login_button = true;
+                          show_media = false;
+                          show_media_controls = true;
+                          show_password_reveal = false;
+                          show_session_buttons = true;
+                          show_unlock_hint = false;
+                          show_weather = false;
+                        };
+                      };
+
+                      "lockscreen-widget-0000000000000001" = {
+                        box_height = 128.0;
+                        box_width = 384.0;
+                        cx = 640.0;
+                        cy = 176.0;
+                        output = "*";
+                        placement_height = 800.0;
+                        placement_width = 1280.0;
+                        rotation = 0.0;
+                        type = "clock";
+                        settings = {
+                          background_opacity = 0.0;
+                          background_padding = 0;
+                          center_text = true;
+                          clock_style = "digital";
+                          format = "%H:%M";
+                        };
+                      };
+
+                      "lockscreen-widget-0000000000000003" = {
+                        box_height = 96.0;
+                        box_width = 96.0;
+                        cx = 640.0;
+                        cy = 656.0;
+                        output = "*";
+                        placement_height = 800.0;
+                        placement_width = 1280.0;
+                        rotation = 0.0;
+                        type = "sticker";
+                        settings = {
+                          background_opacity = 0.0;
+                          image_path = "/home/hand7s/Projects/flake/dist/pfp.jpg";
+                          opacity = 1.0;
+                        };
+                      };
+
+                      "lockscreen-widget-0000000000000004" = {
+                        box_height = 64.0;
+                        box_width = 384.0;
+                        cx = 640.0;
+                        cy = 64.0;
+                        output = "*";
+                        placement_height = 800.0;
+                        placement_width = 1280.0;
+                        rotation = 0.0;
+                        type = "clock";
+                        settings = {
+                          background_opacity = 0.0;
+                          format = "%A, %B %-d";
+                        };
+                      };
+                    };
+                  };
+
+                  nightlight = {
+                    enabled = true;
+                    temperature_day = 10000;
+                    temperature_night = 4500;
+                  };
+
+                  notification = {
+                    border = false;
+                    newest_on_edge = true;
+                  };
+
+                  osd = {
+                    border = false;
+                    orientation = "vertical";
+                    position_vertical = "center_left";
+                  };
+
+                  shell = {
+                    circular_avatar = false;
+                    launch_apps_as_systemd_services = true;
+                    polkit_agent = true;
+                    screen_time_enabled = true;
+                    umbriel_audio_provider_enabled = true;
+
+                    greeter_sync = {
+                      auto_sync = true;
                     };
 
                     launcher = {
-                      categories = true;
-                      show_icons = true;
                       app_grid = true;
-                      sort_by_usage = false;
+                      category_icons_only = true;
+                      layout = "simple";
+                      show_app_actions = true;
+                    };
+
+                    panel = {
+                      borders = false;
+                      clipboard_placement = "attached";
+                      clipboard_position = "auto";
+                      launcher_placement = "attached";
+                      launcher_position = "auto";
+                      open_near_click_clipboard = true;
+                      open_near_click_control_center = true;
+                      open_near_click_launcher = true;
+                      open_near_click_session = true;
+                      open_near_click_wallpaper = true;
+                      polkit_placement = "attached";
+                      polkit_position = "auto";
                     };
 
                     screen_corners = {
                       enabled = true;
                     };
 
-                    shadow = {
-                      direction = "down_right";
-                    };
-
                     screenshot = {
                       annotate = true;
-                      save_to_file = true;
-                      directory = "/home/hand7s/Pictures/Screenshots";
-                      copy_to_clipboard = true;
+                      directory = "/home/hand7s/Pictures";
                     };
-                  };
 
-                  audio = {
-                    enable_overdrive = true;
-                  };
-
-                  bar = {
-                    default = {
-                      capsule = true;
-                      padding = 8;
-                      position = "right";
-                      widget_spacing = 10;
-
-                      monitor = {
-                        main = {
-                          match = "DP-2";
+                    session = {
+                      grid = true;
+                      grid_columns = 2;
+                      actions = [
+                        {
+                          action = "logout";
+                          countdown_seconds = 0.0;
                           enabled = true;
-                        };
+                          shortcut = "2";
+                          variant = "default";
+                        }
 
-                        second = {
-                          match = "DP-1";
-                          enabled = false;
-                        };
-                      };
+                        {
+                          action = "lock_and_suspend";
+                          countdown_seconds = 0.0;
+                          enabled = true;
+                          shortcut = "3";
+                          variant = "default";
+                        }
 
-                      start = [
-                        "control-center"
-                        "workspaces"
-                        "media"
-                      ];
+                        {
+                          action = "reboot";
+                          countdown_seconds = 0.0;
+                          enabled = true;
+                          shortcut = "4";
+                          variant = "default";
+                        }
 
-                      center = [
-                        "clock"
-                      ];
-
-                      end = [
-                        "keyboard_layout"
-                        "privacy"
-                        "mic"
-                        "volume"
-                        "spacer"
-                        "tray"
-                        "notifications"
+                        {
+                          action = "shutdown";
+                          countdown_seconds = 0.0;
+                          enabled = true;
+                          shortcut = "5";
+                          variant = "destructive";
+                        }
                       ];
                     };
-                  };
 
-                  control_center = {
-                    sidebar = "compact";
-                    width = 600;
-                    hidden_tabs = [
-                      "network"
-                      "bluetooth"
-                      "power"
-                      "monitor"
-                    ];
-
-                    shortcuts = [
-                      {
-                        type = "session";
-                      }
-                    ];
-                  };
-
-                  dock = {
-                    active_monitor_only = false;
-                    auto_hide = true;
-                    concave_edge_corners = true;
-                    enabled = true;
-                    position = "bottom";
-                    reserve_space = true;
-                    show_running = true;
-                    icon_size = 24;
-                    main_axis_padding = 8;
-                    cross_axis_padding = 4;
-                    item_spacing = 4;
-                    show_dots = true;
-                    launcher_position = "start";
-                  };
-
-                  location = {
-                    address = "Yelabuga, Tatarstan";
-                    sunset = "22:00";
-                    sunrise = "08:00";
-                  };
-
-                  nightlight = {
-                    enabled = true;
-                  };
-
-                  notification = {
-                    position = "top_right";
-                    layer = "overlay";
-                  };
-
-                  osd = {
-                    position = "top_center";
-                    position_vertical = "top_center";
-                    orientation = "horizontal";
-                    border = true;
-                  };
-
-                  lockscreen = {
-                    enabled = false;
-                  };
-
-                  wallpaper = {
-                    enabled = false;
+                    shadow = {
+                      direction = "center";
+                    };
                   };
 
                   theme = {
-                    mode = "dark";
+                    builtin = "Rosé Pine";
+                    community_palette = "Tokyo Night Moon";
                     source = "community";
-                    community_palette = "Tokyo Night Storm";
-                    sync_color_scheme = true;
+                    wallpaper_scheme = "m3-content";
+
                     templates = {
-                      enable_builtin_templates = true;
-                      enable_community_templates = true;
                       builtin_ids = [
-                        "gtk3"
+                        "btop"
                         "gtk4"
                         "ghostty"
-                        "qt"
                         "umbriel"
                       ];
 
                       community_ids = [
-                        "bat"
-                        "discord"
-                        "fcitx5"
-                        "eza"
-                        "fastfetch"
-                        "iamb"
-                        "obs"
-                        "pi-agent"
-                        "starship"
-                        "telegram"
                         "ungoogled-chromium"
+                        "discord"
+                        "telegram"
+                        "fastfetch"
+                        "obs"
+                        "cachyos-pi"
                         "yazi"
                         "zellij"
                       ];
@@ -204,34 +478,66 @@
                   };
 
                   weather = {
-                    enabled = true;
-                    unit = "metric";
-                    effects = true;
+                    refresh_minutes = 25;
                   };
 
                   widget = {
+                    battery = {
+                      hide_when_full = true;
+                      hide_when_plugged = true;
+                      peek = true;
+                    };
+
                     clock = {
-                      format = "⏱{:%H:%M:%S}";
-                      vertical_format = "⏱\n{:%H %M %S}";
+                      anchor = true;
+                      format = "⏱️:%H:%M:%S";
                     };
 
-                    mic = {
-                      device = "input";
-                      type = "volume";
+                    control-center = {
+                      glyph = "brand-snowflake";
+                      scale = 1.5;
                     };
 
-                    control_center = {
-                      custom_image = "/home/hand7s/Pictures/logo.svg";
+                    input_volume = {
+                      peek = true;
                     };
 
-                    workspaces = {
-                      style = "minimal";
-                      show_all_monitors = true;
-                      show_labels = true;
+                    keyboard_layout = {
+                      display = "full";
+                      peek = true;
+                    };
+
+                    media = {
+                      min_length = 79;
+                      title_scroll = "on_hover";
+                    };
+
+                    network = {
+                      peek = true;
+                      vpn_status = "both";
+                    };
+
+                    output_volume = {
+                      peek = true;
+                    };
+
+                    spacer_2 = {
+                      type = "spacer";
                     };
 
                     tray = {
                       drawer = true;
+                      hide_passive = false;
+                    };
+
+                    volume = {
+                      peek = true;
+                    };
+
+                    workspaces = {
+                      hide_when_empty = true;
+                      show_tooltip = true;
+                      style = "minimal";
                     };
                   };
                 };
@@ -246,9 +552,11 @@
                 partOf = [
                   "graphical-session.target"
                 ];
+
                 after = [
                   "graphical-session.target"
                 ];
+
                 wantedBy = [
                   "graphical-session.target"
                 ];
@@ -267,70 +575,6 @@
                   RestartSteps = 3;
                   RestartMaxDelaySec = 6;
                   Slice = "session.slice";
-
-                  NoNewPrivileges = true;
-                  ProtectSystem = "strict";
-                  ProtectControlGroups = true;
-                  ProtectKernelTunables = true;
-                  ProtectKernelModules = true;
-                  ProtectKernelLogs = true;
-                  ProtectClock = true;
-                  ProtectHostname = true;
-                  LockPersonality = true;
-                  RestrictRealtime = true;
-                  RestrictSUIDSGID = true;
-                  RestrictNamespaces = true;
-                  RemoveIPC = true;
-                  KeyringMode = "private";
-                  SystemCallArchitectures = "native";
-                  SystemCallFilter = [
-                    "@system-service"
-                    "~@privileged"
-                    "~@mount"
-                    "~@swap"
-                    "~@reboot"
-                    "~@obsolete"
-                  ];
-
-                  RestrictAddressFamilies = [
-                    "AF_UNIX"
-                    "AF_INET"
-                    "AF_INET6"
-                    "AF_NETLINK"
-                  ];
-
-                  PrivateTmp = true;
-                  DevicePolicy = "closed";
-                  DeviceAllow = [
-                    "char-drm rw"
-                  ];
-
-                  TemporaryFileSystem = "%h:ro";
-                  BindReadOnlyPaths = [
-                    "-%h/.config/noctalia"
-                    "-%h/.config/matugen"
-                    "-%h/.config/gtk-3.0"
-                    "-%h/.config/gtk-4.0"
-                    "-%h/.config/qt5ct"
-                    "-%h/.config/qt6ct"
-                    "-%h/.config/fontconfig"
-                    "-%h/.icons"
-                    "-%h/.local/share/icons"
-                    "-%h/.local/share/themes"
-                    "-%h/.local/share/fonts"
-                    "-%h/.local/share/applications"
-                    "-%h/Pictures/pfp4_mini.jpg"
-                    "-%h/Pictures/logo.svg"
-                  ];
-
-                  BindPaths = [
-                    "-%h/.local/state/noctalia"
-                    "-%h/.cache/noctalia"
-                    "-%h/.cache/fontconfig"
-                    "-%h/.cache/mesa_shader_cache"
-                    "-%h/.cache/mesa_shader_cache_db"
-                    "-%h/Pictures/Screenshots"
-                  ];
                 };
               };
 

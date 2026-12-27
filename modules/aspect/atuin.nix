@@ -1,4 +1,4 @@
-{den, ...}: {
+_: {
   den = {
     aspects = {
       "atuin" = {
@@ -27,6 +27,8 @@
 
               "nushell/autoload/atuin.nu" = {
                 source = pkgs.runCommand "atuin-nu-init" {} ''
+                  export HOME=$(mktemp -d)
+                  export ATUIN_CONFIG_DIR="$HOME/.config/atuin"
                   ${lib.getExe pkgs.atuin} init nu > $out
                 '';
               };

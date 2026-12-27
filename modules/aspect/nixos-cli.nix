@@ -1,8 +1,4 @@
-{
-  inputs,
-  den,
-  ...
-}: {
+{inputs, ...}: {
   flake-file = {
     inputs = {
       "nixos-cli" = {

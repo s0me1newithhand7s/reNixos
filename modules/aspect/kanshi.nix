@@ -1,8 +1,9 @@
-{den, ...}: {
+_: {
   den = {
     aspects = {
       "kanshi" = {
         maid = {
+          host,
           pkgs,
           lib,
           ...
@@ -14,12 +15,45 @@
           file = {
             xdg_config = {
               "kanshi/config" = {
-                text = ''
-                  profile default {
-                    output "Shenzhen KTC Technology Group AQ27H3 0x00000001" mode 2560x1440@164.998Hz position 1080,240 adaptive_sync on
-                    output "Shenzhen KTC Technology Group AF24H1             0000000000000" mode 1920x1080@179.999Hz transform 270 position 0,0 adaptive_sync on
+                text =
+                  {
+                    ada = ''
+                      profile default {
+                        output "DP-1" {
+                          enable
+                          mode 2560x1440@180Hz
+                          position 0,0
+                        }
+                        output "DP-2" {
+                          enable
+                          mode 2560x1440@180Hz
+                          position 2560,0
+                        }
+                      }
+                    '';
+
+                    fern = ''
+                      profile default {
+                        output "eDP-1" {
+                          enable
+                          mode 1600x2560@144.000Hz
+                          scale 2.0
+                          transform 90
+                        }
+                      }
+                    '';
+                  }.${
+                    host.name
                   }
-                '';
+                    or ''
+                    profile default {
+                      output "*" {
+                        enable
+                        mode preferred
+                        scale 1
+                      }
+                    }
+                  '';
               };
             };
           };
@@ -40,35 +74,19 @@
                   "graphical-session.target"
                 ];
 
-                path = [
-                  pkgs.kanshi
-                ];
-
-                script = ''
-                  exec ${lib.getExe pkgs.kanshi}
-                '';
-
                 serviceConfig = {
-                  Restart = "always";
+                  Type = "simple";
+                  Slice = "session.slice";
+                  ExecStart = "${lib.getExe pkgs.kanshi}";
+                  Restart = "on-failure";
                   RestartSec = 2;
 
                   NoNewPrivileges = true;
-                  PrivateTmp = true;
-                  PrivateDevices = true;
-                  PrivateNetwork = true;
-                  ProtectSystem = "strict";
-                  ProtectControlGroups = true;
-                  ProtectKernelTunables = true;
-                  ProtectKernelModules = true;
-                  ProtectKernelLogs = true;
-                  ProtectClock = true;
-                  ProtectHostname = true;
                   LockPersonality = true;
                   MemoryDenyWriteExecute = true;
                   RestrictRealtime = true;
                   RestrictSUIDSGID = true;
                   RestrictNamespaces = true;
-                  RemoveIPC = true;
                   KeyringMode = "private";
                   SystemCallArchitectures = "native";
                   SystemCallFilter = [
@@ -78,12 +96,6 @@
 
                   RestrictAddressFamilies = [
                     "AF_UNIX"
-                  ];
-
-                  TemporaryFileSystem = "%h:ro";
-
-                  BindReadOnlyPaths = [
-                    "-%h/.config/kanshi"
                   ];
                 };
               };

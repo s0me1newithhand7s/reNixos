@@ -5,6 +5,7 @@
         system = "x86_64-linux";
 
         desktop = true;
+        ram = "16G";
         disk = "/dev/disk/by-id/nvme-3460_NVMe_Micron_1024GB_23063E4222D0";
 
         includes = with den.aspects; [
@@ -187,4 +188,3 @@
     };
   };
 }
-
